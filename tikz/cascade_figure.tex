@@ -1,0 +1,187 @@
+\documentclass[border=5pt]{standalone}
+\usepackage{tikz}
+\usepackage{amsmath,amssymb,bm}
+\usetikzlibrary{calc, decorations.pathreplacing, decorations.pathmorphing, arrows.meta}
+
+% Reuse panel parameters from figure1_3d
+\def\dx{0.9}
+\def\dy{0.35}
+\def\pw{0.04}
+\def\ph{1.1}
+
+% Colors matching figure1_3d
+\definecolor{panelfront}{RGB}{200,215,235}
+\definecolor{paneltop}{RGB}{170,190,215}
+\definecolor{panelinner}{RGB}{220,230,245}
+\definecolor{panelseam}{RGB}{100,120,150}
+\definecolor{metaatom}{RGB}{30,50,90}
+\definecolor{wavyarrow}{RGB}{80,80,80}
+\definecolor{elldot}{RGB}{50,70,110}
+
+\newcommand{\metaatom}[3]{%
+  \pgfmathsetmacro{\hw}{#3*\dx/0.97}%
+  \pgfmathsetmacro{\hsh}{#3*\dy/0.97}%
+  \fill[metaatom] (#1-\hw, #2-#3-\hsh) -- (#1+\hw, #2-#3+\hsh)
+    -- (#1+\hw, #2+#3+\hsh) -- (#1-\hw, #2+#3-\hsh) -- cycle;%
+}
+
+% Draw panel (same as figure1_3d but without meta-atom labels/callouts)
+\newcommand{\drawpanelbare}[2]{%
+  \begin{scope}[xshift=#1 cm]
+  \fill[panelfront] (-\pw, -\ph) rectangle (\pw, \ph);
+  \fill[paneltop] (-\pw, \ph) -- ++(\dx,\dy) -- ++(2*\pw,0) -- ++(-\dx,-\dy) -- cycle;
+  \fill[panelinner] (\pw, -\ph) -- ++(\dx,\dy) -- ++(0,2*\ph) -- ++(-\dx,-\dy) -- cycle;
+  \draw[thick, panelseam] (-\pw, -\ph) -- (-\pw, \ph);
+  \draw[thick, panelseam] (-\pw, \ph) -- ++(\dx,\dy);
+  \draw[thick, panelseam] (-\pw+\dx, \ph+\dy) -- ++(2*\pw,0);
+  \draw[thick, panelseam] (\pw+\dx, \ph+\dy) -- ++(0,-2*\ph);
+  \draw[thick, panelseam] (\pw+\dx, -\ph+\dy) -- ++(-\dx,-\dy);
+  \draw[thick, panelseam] (-\pw, -\ph) -- (\pw, -\ph);
+  \draw[thin, panelseam] (\pw, -\ph) -- (\pw, \ph);
+  \draw[thin, panelseam] (-\pw, \ph) -- (\pw, \ph);
+  \draw[thin, panelseam] (\pw, \ph) -- ++(\dx,\dy);
+  \draw[thin, panelseam] (\pw, -\ph) -- ++(\dx,\dy);
+  %
+  \def\ca{0.10}  \def\cb{0.30}  \def\cc{0.88}
+  \def\rone{0.90} \def\rtwo{0.81} \def\rthree{0.72}
+  \def\rfour{0.63} \def\rfive{0.54} \def\rsix{0.45}
+  \def\rbot{0.08}
+  \pgfmathsetmacro{\slopeshift}{0.08*\dy/\dx}
+  % 6x2 block
+  \foreach \row in {\rone,\rtwo,\rthree,\rfour,\rfive,\rsix} {
+    \foreach \col in {\ca,\cb} {
+      \pgfmathsetmacro{\dotx}{\pw + \col*\dx}
+      \pgfmathsetmacro{\doty}{-\ph + \col*\dy + \row*2*\ph}
+      \metaatom{\dotx}{\doty}{0.04}
+    }
+  }
+  % right column
+  \foreach \row in {\rone,\rtwo,\rthree,\rfour,\rfive,\rsix} {
+    \pgfmathsetmacro{\rdotx}{\pw + \cc*\dx}
+    \pgfmathsetmacro{\rdoty}{-\ph + \cc*\dy + \row*2*\ph}
+    \metaatom{\rdotx}{\rdoty}{0.04}
+  }
+  % bottom corners
+  \pgfmathsetmacro{\blx}{\pw + \ca*\dx}
+  \pgfmathsetmacro{\bly}{-\ph + \ca*\dy + \rbot*2*\ph}
+  \metaatom{\blx}{\bly}{0.04}
+  \pgfmathsetmacro{\brx}{\pw + \cc*\dx}
+  \pgfmathsetmacro{\bry}{-\ph + \cc*\dy + \rbot*2*\ph}
+  \metaatom{\brx}{\bry}{0.04}
+  % cdots middle
+  \pgfmathsetmacro{\cmidrow}{(\rthree+\rfour)/2}
+  \pgfmathsetmacro{\hmid}{(\cb+\cc)/2}
+  \pgfmathsetmacro{\hcx}{\pw + \hmid*\dx}
+  \pgfmathsetmacro{\hcy}{-\ph + \hmid*\dy + \cmidrow*2*\ph}
+  \fill[elldot] (\hcx-0.08,\hcy-\slopeshift) circle (0.8pt);
+  \fill[elldot] (\hcx,\hcy) circle (0.8pt);
+  \fill[elldot] (\hcx+0.08,\hcy+\slopeshift) circle (0.8pt);
+  % vdots left
+  \pgfmathsetmacro{\vmid}{(\rsix+\rbot)/2}
+  \pgfmathsetmacro{\vlx}{\pw + \ca*\dx}
+  \pgfmathsetmacro{\vly}{-\ph + \ca*\dy + \vmid*2*\ph}
+  \fill[elldot] (\vlx,\vly+0.08) circle (0.8pt);
+  \fill[elldot] (\vlx,\vly) circle (0.8pt);
+  \fill[elldot] (\vlx,\vly-0.08) circle (0.8pt);
+  % vdots right
+  \pgfmathsetmacro{\vrmid}{(\rsix+\rbot)/2}
+  \pgfmathsetmacro{\vrx}{\pw + \cc*\dx}
+  \pgfmathsetmacro{\vry}{-\ph + \cc*\dy + \vrmid*2*\ph}
+  \fill[elldot] (\vrx,\vry+0.08) circle (0.8pt);
+  \fill[elldot] (\vrx,\vry) circle (0.8pt);
+  \fill[elldot] (\vrx,\vry-0.08) circle (0.8pt);
+  % ddots
+  \pgfmathsetmacro{\dmidr}{(\rsix+\rbot)/2}
+  \pgfmathsetmacro{\dmidc}{(\cb+\cc)/2}
+  \pgfmathsetmacro{\dcx}{\pw + \dmidc*\dx}
+  \pgfmathsetmacro{\dcy}{-\ph + \dmidc*\dy + \dmidr*2*\ph}
+  \fill[elldot] (\dcx-0.08,\dcy+0.08) circle (0.8pt);
+  \fill[elldot] (\dcx,\dcy) circle (0.8pt);
+  \fill[elldot] (\dcx+0.08,\dcy-0.08) circle (0.8pt);
+  % cdots bottom
+  \pgfmathsetmacro{\hbmid}{(\ca+\cc)/2}
+  \pgfmathsetmacro{\hbx}{\pw + \hbmid*\dx}
+  \pgfmathsetmacro{\hby}{-\ph + \hbmid*\dy + \rbot*2*\ph}
+  \fill[elldot] (\hbx-0.08,\hby-\slopeshift) circle (0.8pt);
+  \fill[elldot] (\hbx,\hby) circle (0.8pt);
+  \fill[elldot] (\hbx+0.08,\hby+\slopeshift) circle (0.8pt);
+  % label
+  \pgfmathsetmacro{\slantangle}{atan(\dy/\dx)}
+  \node[anchor=south, font=\footnotesize, rotate=\slantangle]
+    at (\dx/2+\pw, \ph+\dy/2+0.02) {#2};
+  \end{scope}
+}
+
+\begin{document}
+\begin{tikzpicture}[
+    >=Stealth,
+    every node/.style={font=\small}
+]
+
+% ---- Two cascade layers ----
+\drawpanelbare{0}{$\mathbf{G}^{[\ell]}$}
+
+% P^[ℓ] wavy arrow
+\draw[->, thick, wavyarrow, decorate, decoration={snake, amplitude=1pt, segment length=5pt, pre length=2pt, post length=5pt}]
+  (1.15, 0) -- node[above=2pt, font=\footnotesize] {$\mathbf{P}^{[\ell]}$} (1.95, 0);
+
+\drawpanelbare{2.05}{$\mathbf{G}^{[\ell{+}1]}$}
+
+% Boundary labels
+\node[font=\footnotesize, anchor=east] at (-0.15, 0) {$\cdots$};
+\node[font=\footnotesize, anchor=west] at (3.2, 0) {$\cdots$};
+
+% ---- Blow-up position ----
+\def\bx{5.6}
+\def\by{-0.1}
+
+% ---- Callout arrow from layer ℓ+1 to circle ----
+\pgfmathsetmacro{\callx}{2.05 + \pw + 0.88*\dx}
+\pgfmathsetmacro{\cally}{-\ph + 0.88*\dy + 0.90*2*\ph}
+\pgfmathsetmacro{\arrowangle}{atan2(\by+0.7-\cally, \bx-1-\callx)}
+\draw[thin, -{Stealth[length=5pt]}] (\callx, \cally) --
+  node[above=-2pt, font=\fontsize{6}{7}\selectfont, sloped] {meta-atom}
+  (\bx-1, \by+0.7);
+
+% ---- Blow-up: single meta-atom with E fields ----
+\def\bw{0.12}  % meta-atom half-width
+\def\bh{0.4}   % meta-atom half-height
+
+% The meta-atom rectangle
+\fill[metaatom] (\bx-\bw, \by-\bh) rectangle (\bx+\bw, \by+\bh);
+\node[font=\scriptsize, white] at (\bx, \by) {$n$};
+
+% Dashed circle for zoom effect
+\draw[thin, dashed] (\bx, \by) circle (1.1);
+
+% T,R label centered above dashed circle
+\node[font=\scriptsize, anchor=south] at (\bx, \by+1.05)
+  {$(T_n^{[\ell]},\, R_n^{[\ell]})$};
+
+% E fields as wavy arrows with labels
+% E_L^+ (rightward, incident from left)
+\draw[->, thick, red!70!black, decorate, decoration={snake, amplitude=0.8pt, segment length=4pt, pre length=1pt, post length=3pt}]
+  (\bx-0.9, \by+0.12) -- (\bx-\bw-0.08, \by+0.12);
+\node[font=\scriptsize, anchor=south, red!70!black]
+  at (\bx-0.5, \by+0.18) {$E_{n,\text{L}}^{[\ell]+}$};
+
+% E_L^- (leftward, reflected back)
+\draw[->, thick, blue!70!black, decorate, decoration={snake, amplitude=0.8pt, segment length=4pt, pre length=1pt, post length=3pt}]
+  (\bx-\bw-0.08, \by-0.12) -- (\bx-0.9, \by-0.12);
+\node[font=\scriptsize, anchor=north, blue!70!black]
+  at (\bx-0.5, \by-0.18) {$E_{n,\text{L}}^{[\ell]-}$};
+
+% E_R^+ (rightward, transmitted)
+\draw[->, thick, red!70!black, decorate, decoration={snake, amplitude=0.8pt, segment length=4pt, pre length=1pt, post length=3pt}]
+  (\bx+\bw+0.08, \by+0.12) -- (\bx+0.9, \by+0.12);
+\node[font=\scriptsize, anchor=south, red!70!black]
+  at (\bx+0.5, \by+0.18) {$E_{n,\text{R}}^{[\ell]+}$};
+
+% E_R^- (leftward, from downstream reflections)
+\draw[->, thick, blue!70!black, decorate, decoration={snake, amplitude=0.8pt, segment length=4pt, pre length=1pt, post length=3pt}]
+  (\bx+0.9, \by-0.12) -- (\bx+\bw+0.08, \by-0.12);
+\node[font=\scriptsize, anchor=north, blue!70!black]
+  at (\bx+0.5, \by-0.18) {$E_{n,\text{R}}^{[\ell]-}$};
+
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.DS_Store
+.ipynb_checkpoints/
+
+# TikZ build artifacts
+tikz/*.aux
+tikz/*.log
+tikz/*.fls
+tikz/*.fdb_latexmk
+tikz/*.synctex.gz
