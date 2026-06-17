@@ -11,7 +11,6 @@ Code and data to reproduce the figures in the IEEE WCL submission
 ├── core/                physics: Sim, LorentzianMetaAtom, T-parameter cascade, channel
 ├── algorithm/           optimization: RMO, circular parametrization, WMMSE power, etc.
 ├── scripts/             data generators (check_*) and plot scripts (plot_*)
-├── tikz/                LaTeX/TikZ sources for the two schematic figures
 └── results/             precomputed .npz inputs and final-figure PDFs
 ```
 
@@ -24,16 +23,14 @@ Code and data to reproduce the figures in the IEEE WCL submission
 
 ## Figure → script map
 
-| Paper figure | Type | Source |
-|---|---|---|
-| `cascade_figure_final.pdf` | TikZ schematic | `tikz/cascade_figure.tex` |
-| `figure_v3.pdf`            | TikZ schematic | `tikz/figure1_3d.tex` |
-| `T_amp_vs_phase_AO_combined.pdf` | Python plot | `scripts/plot_T_amp_vs_phase_AO_combined.py` |
-| `L_sweep_N64_compact.pdf`  | Python plot | `scripts/plot_L_sweep_compact.py` |
-| `N_sweep_L4_compact.pdf`   | Python plot | `scripts/plot_N_sweep_compact.py` |
+| Paper figure | Source |
+|---|---|
+| `T_amp_vs_phase_AO_combined.pdf` | `scripts/plot_T_amp_vs_phase_AO_combined.py` |
+| `L_sweep_N64_compact.pdf`        | `scripts/plot_L_sweep_compact.py` |
+| `N_sweep_L4_compact.pdf`         | `scripts/plot_N_sweep_compact.py` |
 
-The two `tikz/*.tex` files are `standalone` documents — compile with
-`pdflatex` (or `latexmk -pdf`) to produce the PDF.
+(The two system-architecture schematics in the paper are TikZ figures
+and are not part of this code release.)
 
 ## Reproducing the Python figures
 
@@ -78,7 +75,3 @@ After regenerating, rerun the corresponding plot script.
   must be launched with the repo root as either `cwd` or on `PYTHONPATH`.
   The `sys.path.insert(...)` calls at the top of each script handle this
   automatically when run as `python scripts/foo.py` from the repo root.
-- The `figure_v3.pdf` and `cascade_figure_final.pdf` shipped in `results/`
-  are the exact PDFs included in the paper. Recompiling the `.tex` sources
-  produces visually identical output (only embedded creation timestamps
-  differ).
